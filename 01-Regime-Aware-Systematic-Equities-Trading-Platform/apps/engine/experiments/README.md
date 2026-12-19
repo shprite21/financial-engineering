@@ -192,17 +192,19 @@ The combined portfolio is benchmarked against buy-and-hold using risk-adjusted m
 
 ---
 
-## Example Performance Metrics
+## Measured results from FES
 
-|        Metric | Regime-Aware Portfolio | Buy & Hold |
-| ------------: | ---------------------: | ---------: |
-|          CAGR |                  18.4% |      11.2% |
-|  Sharpe Ratio |                   1.62 |       0.89 |
-| Sortino Ratio |                   2.35 |       1.21 |
-|  Max Drawdown |                  -9.8% |     -22.4% |
-|  Calmar Ratio |                   1.88 |       0.50 |
+The Flagship Financial Engineering System (FES) tested the three-strategy allocation on historical data with next-close fills, 5 bp one-way costs and 3% annual borrow. The 21-session HMM had a maximum drawdown of −6.87%. The paired return interval against static budgets included zero.
 
-> These are illustrative results. Actual performance depends on market data and assumptions.
+The comparison covers 1,255 sessions from January 2021 through December 2025. Each account starts with $100,000 and trades KO, XOM, JPM, MSFT, JNJ and WMT.
+
+| Decision schedule | HMM Sharpe | Static Sharpe | HMM CAGR | Annual turnover |
+| --- | ---: | ---: | ---: | ---: |
+| Daily | −0.140 | −0.500 | −0.85% | 25.99× |
+| Every 5 sessions | 0.120 | −0.374 | +0.47% | 17.65× |
+| Every 21 sessions | **0.592** | **0.516** | **+3.03%** | **8.06×** |
+
+[Full methodology, limitations and reproduction](https://github.com/shprite21/flagship-financial-engineering-system/blob/766d4ef80d1a9aa8f20362ac280e0f148eece431/docs/modules/regime.md)
 
 ---
 

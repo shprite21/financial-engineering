@@ -13,6 +13,35 @@ A production-style quantitative trading systems project that simulates a simplif
 
 The project is designed to resemble a realistic sell-side or proprietary trading system where a dealer continuously quotes options, manages inventory exposure, hedges directional risk, and analyzes trading performance.
 
+## Measured results from FES
+
+The Flagship Financial Engineering System (FES) tested a later version with price-sensitive customer flow and mandatory close-out. The results below use the FES simulator. The single simulation bundled here has a different execution model.
+
+Each group contains 48 paths of 780 events. The candidate and fixed-quote controls face the same underlying prices and customer draws. All positions close at modeled prices with fees and slippage.
+
+| Scenario | Fixed hedged mean | Cost-aware mean and 95% interval | Residual delta RMSE |
+| --- | ---: | ---: | ---: |
+| Group A | −$8,559 | **+$1,734** [+$1,475, +$1,982] | 72.0 shares |
+| Group B | −$8,590 | **+$1,641** [+$1,430, +$1,856] | 72.6 shares |
+| Adverse flow and jumps | −$17,457 | −$1,346 [−$1,633, −$1,073] | 75.1 shares |
+
+The stress test reuses the 96 seeds. The worst 5% of paths lost $4,159 on average, exceeding the $3,000 limit. Low delta exposure offered little protection against customers trading on stale quotes. Halving customer willingness to cross the spread reduced mean profit to $102.
+
+### Pricing and execution in the FES experiment
+
+| Component | How it works |
+| --- | --- |
+| Underlying | Simulate stock prices using geometric Brownian motion, with separate jump and volatility stresses. |
+| Valuation | Compute Black–Scholes prices and Greeks. Delta measures the change in option value for a small change in spot. |
+| Quotes | Set a spread using estimated premium moves and hedge costs. Tilt quotes with inventory and display up to three contracts per side. |
+| Customer flow | A customer trades only when the quote clears a simulated reservation price. Wider spreads can reduce fills. |
+| Hedge | The selected policy triggers at 90 shares of delta and targets 40 residual shares. Hedge orders become eligible at the next event. |
+| Accounting | Track fees, stock slippage and margin. Liquidate options and stock before measuring terminal cash less initial cash. |
+
+The policy was selected on 24 development seeds.
+
+[Full methodology, limitations and reproduction](https://github.com/shprite21/flagship-financial-engineering-system/blob/766d4ef80d1a9aa8f20362ac280e0f148eece431/docs/modules/derivatives.md)
+
 ---
 
 # Core Objectives

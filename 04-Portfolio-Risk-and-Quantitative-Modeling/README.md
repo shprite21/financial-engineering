@@ -4,6 +4,24 @@ Estimate portfolio tail losses over a configurable trading horizon and measure h
 
 The included demonstration uses **synthetic data**. It compares a baseline and three covariance stresses on the same 10,000 random paths over 21 trading days. Each run produces auditable 95% and 99% VaR and Expected Shortfall estimates, peak-to-trough drawdowns, the full portfolio equity curves, and five figures.
 
+## Measured results from FES
+
+The Flagship Financial Engineering System (FES) compared one-day forecasts on historical equities. This evaluation is separate from the 21-day synthetic demonstration below. At 95%, filtered history reduced quantile loss by 13.8%. Each model's breach-day averages use its own breach dates.
+
+The comparison uses an equal-dollar portfolio of MSFT, JPM, XOM, JNJ and PG from January 2020 through December 2025. Each forecast uses 252 preceding sessions and 10,000 draws.
+
+| Metric | Gaussian Monte Carlo | Filtered historical simulation |
+| --- | ---: | ---: |
+| 95% VaR breaches | 75 | 74 |
+| 95% quantile loss, lower is better | 0.001416 | **0.001220** |
+| Mean realized loss on 95% breach days per $100,000 | $2,461 | $2,341 |
+| Mean forecast ES on those dates | $1,779 | $2,282 |
+| 99% VaR breaches, 15.08 expected | 38 | **17** |
+
+[Full methodology, limitations and reproduction](https://github.com/shprite21/flagship-financial-engineering-system/blob/766d4ef80d1a9aa8f20362ac280e0f148eece431/docs/modules/risk.md)
+
+## Choose a local workflow
+
 | Question | Workflow |
 | --- | --- |
 | How much capital is at risk if volatility or asset correlations rise? | Run the multi-asset engine below and compare the scenario tail-loss tables. |
